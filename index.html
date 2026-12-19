@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rashid Vegetables</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="wrap">
+        <a href="#top"><img src="images/logo.jpg" alt="Rashid Vegetables"></a>
+        <nav>
+            <a href="#fresh">Fresh today</a>
+            <a href="#how">How to buy</a>
+            <a href="#farmers">Farmers</a>
+            <a class="button" href="#contact">Contact a farmer</a>
+        </nav>
+    </header>
+    <main id="top">
+        <section class="hero">
+            <div class="wrap split">
+                <div>
+                    <b lang="km">ស្រស់ពីចម្ការ</b>
+                    <h1>Fresh from the farm,<br><span>straight from the farmer.</span></h1>
+                    <p>Find local produce and ask the grower about today’s price, available quantity and pickup time.</p>
+                    <a class="button" href="#fresh">Browse produce ↓</a>
+                    <a href="#farmers">Meet the farmers</a>
+                </div>
+                <div class="photos">
+                    <img src="images/lettuce.jpg" alt="Fresh lettuce">
+                    <img src="images/tomatoes.jpg" alt="Tomatoes">
+                    <img src="images/cucumbers.jpg" alt="Cucumbers">
+                </div>
+            </div>
+        </section>
+
+        <section class="wrap" id="fresh">
+            <div class="row">
+                <h2>Fresh today</h2>
+                <input type="search" id="search" placeholder="Search produce or farmers" aria-label="Search produce or farmers">
+            </div>
+            <div id="filters">
+                <button value="all" class="active">All</button>
+                <button value="veg">Vegetables</button>
+                <button value="fruit">Fruit</button>
+                <button value="root">Roots &amp; bulbs</button>
+                <button value="grain">Rice &amp; grains</button>
+            </div>
+            <div id="products" aria-live="polite"></div>
+        </section>
+
+        <section id="how">
+            <div class="wrap">
+                <h2>How to buy</h2>
+                <div class="three">
+                    <div><h3>1. Choose produce</h3>Pick an item and tap “Ask the farmer”.</div>
+                    <div><h3>2. Ask for a price</h3>Call the grower or copy your request into a messaging app.</div>
+                    <div><h3>3. Arrange pickup</h3>Confirm the price, quantity, time and place with the farmer.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="wrap" id="farmers">
+            <h2>Meet the farmers</h2>
+            <div class="three" id="profiles"></div>
+        </section>
+
+        <section id="contact">
+            <div class="wrap split">
+                <div>
+                    <h2>Ask the farmer</h2>
+                    <p>Select a product to see who grows it.</p>
+                    <h3 id="recipient"></h3>
+                    <div id="phone"></div>
+                    <p>Prepare your message here, then send it yourself. This page doesn’t send or save messages.</p>
+                </div>
+                <form id="request">
+                    <label>Product <select id="product"></select></label>
+                    <label>Your name <input id="buyer" required pattern=".*\S.*"></label>
+                    <label>Phone or Telegram <input id="reply" required pattern=".*\S.*"></label>
+                    <label>Quantity <input id="amount" placeholder="5 kg" required pattern=".*\S.*"></label>
+                    <label>Message (optional) <textarea id="note" rows="2"></textarea></label>
+                    <button>Prepare message</button>
+                    <div id="result" hidden>
+                        <label>Message preview <textarea id="draft" rows="6" readonly></textarea></label>
+                        <button id="copy" type="button">Copy message</button>
+                        <span id="status" role="status"></span>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer>Rashid Vegetables · <a href="#top">Back to top ↑</a></footer>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
